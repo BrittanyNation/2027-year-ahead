@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your 2027 Year Ahead, Personal Edition, by Brittany Rose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: #fffaf7; color: #4a3040; line-height: 1.55; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 18px 60px; }
+  header { text-align: center; padding: 28px 10px 6px; }
+  h1 { font-family: 'Cormorant Garamond', Georgia, serif; color: #b5527c; font-size: 2.5rem; margin: 0 0 4px; }
+  .sub { color: #8a5a70; font-size: 1.1rem; margin: 2px 0; }
+  .byline { color: #7c3f5c; font-weight: bold; }
+  .gold-rule { width: 120px; height: 3px; background: #c9a227; margin: 16px auto; border-radius: 2px; }
+  h2 { font-family: 'Cormorant Garamond', Georgia, serif; color: #b5527c; font-size: 1.7rem; border-bottom: 1px solid #eec9d8; padding-bottom: 5px; margin-top: 38px; }
+  h3 { color: #7c3f5c; margin: 14px 0 6px; }
+  .panel { background: #ffffff; border: 1px solid #f3d7e2; border-radius: 14px; padding: 20px 22px; box-shadow: 0 2px 10px rgba(181, 82, 124, 0.07); }
+  form.panel { max-width: 560px; margin: 22px auto 0; }
+  label { display: block; font-weight: bold; color: #7c3f5c; margin: 14px 0 5px; }
+  input, select { width: 100%; padding: 11px 12px; border: 1px solid #e3b7c9; border-radius: 9px; font-family: Georgia, serif; font-size: 1rem; background: #fffaf7; color: #4a3040; }
+  input:focus, select:focus { outline: 2px solid #c9a227; outline-offset: 1px; }
+  .radio-row { display: flex; gap: 12px; margin-top: 5px; }
+  .radio-row label { flex: 1; margin: 0; font-weight: normal; background: #fdeef4; border: 1px solid #eec9d8; border-radius: 9px; padding: 10px; text-align: center; cursor: pointer; }
+  .radio-row input { width: auto; margin-right: 6px; }
+  button.go { display: block; width: 100%; margin-top: 22px; padding: 14px; border: none; border-radius: 10px; background: #b5527c; color: #fff; font-family: Georgia, serif; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+  button.go:hover { background: #9c4370; }
+  .err { color: #a02c4d; background: #fdeef4; border-radius: 8px; padding: 9px 12px; margin-top: 14px; display: none; }
+  .privacy { text-align: center; color: #8a5a70; font-size: 0.92rem; margin-top: 14px; }
+  #results { display: none; }
+  .greeting { text-align: center; font-size: 1.25rem; color: #7c3f5c; margin-top: 30px; }
+  .numgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .numgrid { grid-template-columns: 1fr; } h1 { font-size: 2rem; } }
+  .bignum { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 3rem; color: #b5527c; text-align: center; line-height: 1; margin: 4px 0; }
+  .numtitle { text-align: center; font-weight: bold; color: #7c3f5c; letter-spacing: 0.04em; }
+  .dirlist { list-style: none; padding: 0; margin: 8px 0; }
+  .dirlist li { background: #fdeef4; border-radius: 9px; padding: 9px 13px; margin: 7px 0; }
+  .dirlist.bad li { background: #f6f0f3; color: #6d5561; }
+  .dirname { font-weight: bold; color: #b5527c; }
+  .dirlist.bad .dirname { color: #7c3f5c; }
+  .tip { background: #fdf6e0; border: 1px solid #ecd98f; border-radius: 9px; padding: 10px 14px; margin: 10px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 16px; margin-top: 18px; }
+  .tcard { perspective: 1200px; height: 400px; cursor: pointer; }
+  .tinner { position: relative; width: 100%; height: 100%; transition: transform 0.7s; transform-style: preserve-3d; }
+  .tcard.flipped .tinner { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; padding: 18px; overflow: hidden; }
+  .face.front { background: linear-gradient(160deg, #7c3f5c, #b5527c); color: #fff6ec; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 2px solid #c9a227; }
+  .face.front .mo { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; margin: 6px 0 2px; }
+  .face.front .star { color: #c9a227; font-size: 1.5rem; }
+  .face.front .tap { font-size: 0.85rem; opacity: 0.85; margin-top: 10px; }
+  .face.back { background: #ffffff; border: 1px solid #eec9d8; transform: rotateY(180deg); overflow-y: auto; }
+  .face.back .cardname { font-family: 'Cormorant Garamond', Georgia, serif; color: #b5527c; font-size: 1.35rem; margin: 0 0 2px; }
+  .face.back .monthname { color: #8a5a70; font-size: 0.9rem; margin: 0 0 8px; }
+  .face.back p { font-size: 0.93rem; margin: 7px 0; }
+  .label { font-weight: bold; color: #b5527c; }
+  .ritual { background: #fdeef4; border-radius: 8px; padding: 8px 11px; }
+  footer { text-align: center; color: #8a5a70; margin-top: 46px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Your 2027 Year Ahead</h1>
+    <p class="sub">Personal Edition</p>
+    <p class="byline">by Brittany Rose</p>
+    <div class="gold-rule"></div>
+    <p>Welcome, love. This edition is made just for you. Enter your details below and the page builds your personal reading: your Life Path number, your Personal Year for 2027, your feng shui Kua number with your lucky directions, the energy of your house number, and one tarot card for every month of your year.</p>
+  </header>
+
+  <form class="panel" id="intake" novalidate>
+    <label for="fname">Your first name</label>
+    <input type="text" id="fname" autocomplete="given-name" placeholder="First name">
+    <label for="dob">Your date of birth</label>
+    <input type="date" id="dob">
+    <label for="house">Your house number</label>
+    <input type="text" id="house" inputmode="numeric" placeholder="For example 222">
+    <label>Were you born female or male? (needed for the feng shui Kua number)</label>
+    <div class="radio-row">
+      <label><input type="radio" name="sex" value="female"> Female</label>
+      <label><input type="radio" name="sex" value="male"> Male</label>
+    </div>
+    <div class="err" id="err"></div>
+    <button type="submit" class="go">Reveal my 2027</button>
+    <p class="privacy">Your details stay on your device. Everything is calculated right here in your browser and nothing is sent anywhere.</p>
+  </form>
+
+  <div id="results">
+    <p class="greeting" id="greeting"></p>
+
+    <h2>Your Numbers</h2>
+    <div class="numgrid">
+      <div class="panel">
+        <p class="numtitle">LIFE PATH NUMBER</p>
+        <p class="bignum" id="lp-num"></p>
+        <p id="lp-text"></p>
+      </div>
+      <div class="panel">
+        <p class="numtitle">PERSONAL YEAR 2027</p>
+        <p class="bignum" id="py-num"></p>
+        <p id="py-text"></p>
+      </div>
+    </div>
+
+    <h2>Your Feng Shui Directions</h2>
+    <div class="panel">
+      <p>Your Kua number is <strong id="kua-num"></strong>, and you belong to the <strong id="kua-group"></strong>. Your Kua number comes from your birth year, and it points to the directions that support you and the ones that drain you.</p>
+      <h3>Your four lucky directions</h3>
+      <ul class="dirlist" id="lucky-list"></ul>
+      <div class="tip" id="sleep-tip"></div>
+      <div class="tip" id="work-tip"></div>
+      <h3>Your four unlucky directions</h3>
+      <p>These are best avoided for the head of your bed and for facing during long stretches of work.</p>
+      <ul class="dirlist bad" id="unlucky-list"></ul>
+    </div>
+
+    <h2>Your Home</h2>
+    <div class="panel">
+      <p class="numtitle">HOUSE NUMBER ENERGY</p>
+      <p class="bignum" id="house-num"></p>
+      <p id="house-text"></p>
+      <p id="house-pair"></p>
+    </div>
+
+    <h2>Your Twelve Months of 2027</h2>
+    <p>One card was pulled for each month of your 2027. Tap a card to turn it over and read its message, your energy answer for the month, and one simple ritual you can do at home. Read your month at the start of the month, then come back mid month and see what has shifted. The cards do not lock your year in stone. They show you the weather so you can dress for it.</p>
+    <div class="grid" id="months"></div>
+
+    <footer>
+      <p>Thank you for walking through 2027 with me.</p>
+      <p>With love,<br><strong>Brittany Rose</strong></p>
+      <p class="privacy">Your details stay on your device. Nothing you entered was sent anywhere.</p>
+    </footer>
+  </div>
+</div>
+
+<script>
+var MONTHS = [
+  { month: "January", card: "The Star",
+    message: "The year opens with healing. After everything the last stretch of years asked of you, January is the exhale: hope returning, faith in yourself quietly rebuilding, and a wish you had almost given up on starting to move again. Do not rush this month. Rest is productive now.",
+    answer: "Yes, slowly.",
+    ritual: "On the first night you can, stand outside under the sky for one full minute. Name your biggest wish for 2027 out loud, once, and let that be enough." },
+  { month: "February", card: "Queen of Cups",
+    message: "Your intuition is loud this month, and it is right. February asks you to lead with your heart but keep your boundaries: feel everything, absorb nothing that is not yours. Someone close to you needs your softness, and you need your own just as much.",
+    answer: "Maybe. Trust your gut over the facts on paper.",
+    ritual: "Fill a glass of water before bed, hold it, and set one intention for your emotional life. Drink it in the morning as a promise to yourself." },
+  { month: "March", card: "The Chariot",
+    message: "Movement. March is the month to pick a direction and go, even if the road is not perfect yet. Two pulls may compete for your energy; the card says choose one and commit for the full month. Half steering is what stalls you, not the road.",
+    answer: "Yes, if you commit fully.",
+    ritual: "Write your one March goal on a card and keep it where you will see it every morning. Move one small thing toward it daily." },
+  { month: "April", card: "The Empress",
+    message: "April is fertile ground: home, beauty, comfort, and things growing at their own pace. This is a month for making your space feel like yours, feeding people you love, and letting an idea or project grow without forcing it open before its time.",
+    answer: "Yes. Nurture it and it grows.",
+    ritual: "Plant something, even one small herb in a cup of soil by the window. Tend it all month as a picture of what you are growing." },
+  { month: "May", card: "The Sun",
+    message: "The happiest card in the deck lands in May. Expect a plain, uncomplicated good stretch: warmth, play, time with people who make you laugh, and one piece of news that lifts a weight. Say yes to being outside and being seen this month.",
+    answer: "Yes, yes, yes.",
+    ritual: "Spend one morning in the sun with no phone in your hand. Let yourself just be happy without documenting it." },
+  { month: "June", card: "The Lovers",
+    message: "June brings a choice of the heart, and it may not be romantic. It is any decision where your values and your desires have to agree before you can move. For some of you it is a partner or a partnership; for all of you it is choosing what actually matches the person you are becoming.",
+    answer: "Maybe. Choose with your values, not your loneliness or your fear.",
+    ritual: "Light two candles side by side. Sit with your decision between them for five quiet minutes, then blow them out together when you know." },
+  { month: "July", card: "Strength",
+    message: "July tests your patience, not your power. The strength this card means is the gentle kind: staying calm in a hard conversation, holding a boundary without raising your voice, and not giving up on something slow that matters. You win this month by softness, not force.",
+    answer: "Wait. Your moment comes by staying steady.",
+    ritual: "When the month heats up, put both hands over your heart and take three slow breaths before you answer anyone. That pause is the ritual." },
+  { month: "August", card: "The Hermit",
+    message: "August turns the volume down. You may want more quiet, more space, and fewer opinions in your ear, and that is wisdom, not withdrawal. A real answer you have been chasing shows up this month, but only in the quiet. Protect your alone time.",
+    answer: "No, not yet. The answer is still forming.",
+    ritual: "Take one evening walk alone, or sit in one dim, quiet room with a single candle, and ask your question once. Write down whatever comes." },
+  { month: "September", card: "Justice",
+    message: "September is balance and truth month. Paperwork, agreements, money owed in either direction, and one honest conversation all come due. Read everything before you sign, say the true thing kindly, and expect things to settle fairly when you do.",
+    answer: "Yes, if everything is in the open.",
+    ritual: "Balance one small thing that has been lopsided: a drawer, a debt, an apology, a budget line. Order outside invites order inside." },
+  { month: "October", card: "Wheel of Fortune",
+    message: "The wheel turns in October, and luck moves with it. A door that was stuck opens, a plan changes for the better, or an unexpected chance lands in your lap. This is not the month to grip the old plan tightly. Say yes to the pivot.",
+    answer: "Yes. Fortune favors the flexible this month.",
+    ritual: "Carry one coin in your pocket all month as a luck token. Every time you touch it, say thank you for what is turning toward you." },
+  { month: "November", card: "The High Priestess",
+    message: "November is deep water: dreams with messages in them, knowing things before you can prove them, and a secret or a silence that finally makes sense. Do not force answers out of people this month. Watch, listen, and keep your own counsel.",
+    answer: "Wait. What is hidden is still surfacing.",
+    ritual: "Keep a notebook by your bed for the whole month and write your dreams down before your feet touch the floor. Read them back on the 30th." },
+  { month: "December", card: "The World",
+    message: "The year closes with The World, the completion card. Something that has been a long chapter finishes properly in December, and you get to feel the rare thing: done, and proud of it. Celebrate on purpose. You earned the ending and the beginning that follows it.",
+    answer: "Yes. The cycle completes in your favor.",
+    ritual: "On any December night, write down what 2027 taught you, fold the paper, and keep it somewhere safe. That page is your proof of how far you came." }
+];
+
+var LIFE_PATH = {
+  1: "The Leader. Independent, driven, and built to start things. Your path is learning to trust yourself without shutting everyone else out.",
+  2: "The Peacemaker. Gentle, intuitive, and the glue in your closest relationships. Your path is keeping your own needs on the table too.",
+  3: "The Creator. Expressive, joyful, and made to be heard. Your path is finishing what your bright ideas begin.",
+  4: "The Builder. Steady, loyal, and practical to the bone. Your path is letting life be soft sometimes, not only solid.",
+  5: "The Free Spirit. Curious, restless, and always learning by living. Your path is freedom with roots.",
+  6: "The Nurturer. Home, family, and responsibility sit at your center. Your path is caring without carrying everyone.",
+  7: "The Seeker. Deep, thoughtful, and quietly spiritual. Your path is trusting what you cannot prove.",
+  8: "The Powerhouse. Ambitious and built for abundance. Your path is remembering that worth is not only measured in money.",
+  9: "The Old Soul. Compassionate, wise, and here to give. Your path is letting go with love.",
+  11: "The Illuminator, a master number. Intuitive, inspiring, and sensitive to energy. You are here to shine light for others, and your path is grounding your own nerves first.",
+  22: "The Master Builder, a master number. You carry big visions and the ability to make them real. Your path is patience while you turn dreams into things that last.",
+  33: "The Master Teacher, a master number. Healing, loving, and devoted to lifting others. Your path is helping without losing yourself."
+};
+
+var PERSONAL_YEAR = {
+  1: "A new beginning year. Plant seeds, start the thing, and welcome fresh starts. What you begin in 2027 sets the tone for the nine years after it.",
+  2: "A patience year. Relationships, cooperation, and quiet growth matter more than speed. Let things come to you.",
+  3: "A joyful year. Create, gather your people, and let your voice be heard. Guard against scattering your energy.",
+  4: "A building year. Work, order, and foundations. Less glamorous, but it sets up everything that comes after.",
+  5: "A change year. Expect movement, surprises, and a plot twist or two. Stay flexible and the year works for you.",
+  6: "A home and heart year. Family, love, and responsibility take center stage, and your care is needed and noticed.",
+  7: "A reflection year. Rest, study, and inner work pay off far more than pushing. Protect your quiet.",
+  8: "A harvest year. Money, career, and recognition are on the move. Step into your power and ask for what you are worth.",
+  9: "A completion year. Endings, forgiveness, and clearing space. Let the old cycle close so the next one can open clean.",
+  11: "A master year of intuition and inspiration. Your sensitivity runs high all year; listen to it, and protect your rest like it matters, because it does.",
+  22: "A master builder year. A big dream can take real shape in 2027 if you work it steadily, one honest step at a time."
+};
+
+var HOUSE = {
+  1: "A 1 home carries fresh start energy: independence, ambition, and new chapters for everyone under its roof.",
+  2: "A 2 home carries gentle, loving energy: partnership, peace, and a soft place to land.",
+  3: "A 3 home carries joyful, social energy: laughter, guests, creativity, and good conversation.",
+  4: "A 4 home carries steady, secure energy: routines, honest work, and a strong foundation.",
+  5: "A 5 home carries lively, changing energy: movement, visitors, and never a dull week.",
+  6: "A 6 home carries warm family energy: care, comfort, beauty, and everyone fed.",
+  7: "A 7 home carries quiet, reflective energy: rest, study, and a touch of mystery.",
+  8: "A 8 home carries abundant energy: ambition, focus on money, and big goals.",
+  9: "A 9 home carries compassionate, healing energy: generosity, wisdom, and graceful letting go.",
+  11: "An 11 home carries heightened intuitive energy: vivid dreams, sensitivity, and inspiration. A master number home, best kept calm and uncluttered.",
+  22: "A 22 home carries master builder energy: big dreams built step by step inside its walls."
+};
+
+var KUA = {
+  1: { group: "East group",
+    lucky: [ ["Sheng Chi", "Southeast", "success and wealth"], ["Tien Yi", "East", "health"], ["Nien Yen", "South", "love and relationships"], ["Fu Wei", "North", "personal growth and stability"] ],
+    unlucky: [ ["West", "Chueh Ming, total loss"], ["Northeast", "Wu Gui, five ghosts"], ["Northwest", "Liu Sha, six killings"], ["Southwest", "Ho Hai, mishaps"] ] },
+  2: { group: "West group",
+    lucky: [ ["Sheng Chi", "Northeast", "success and wealth"], ["Tien Yi", "West", "health"], ["Nien Yen", "Northwest", "love and relationships"], ["Fu Wei", "Southwest", "personal growth and stability"] ],
+    unlucky: [ ["East", "Chueh Ming, total loss"], ["Southeast", "Wu Gui, five ghosts"], ["South", "Liu Sha, six killings"], ["North", "Ho Hai, mishaps"] ] },
+  3: { group: "East group",
+    lucky: [ ["Sheng Chi", "South", "success and wealth"], ["Tien Yi", "North", "health"], ["Nien Yen", "Southeast", "love and relationships"], ["Fu Wei", "East", "personal growth and stability"] ],
+    unlucky: [ ["Southwest", "Chueh Ming, total loss"], ["West", "Wu Gui, five ghosts"], ["Northeast", "Liu Sha, six killings"], ["Northwest", "Ho Hai, mishaps"] ] },
+  4: { group: "East group",
+    lucky: [ ["Sheng Chi", "North", "success and wealth"], ["Tien Yi", "South", "health"], ["Nien Yen", "East", "love and relationships"], ["Fu Wei", "Southeast", "personal growth and stability"] ],
+    unlucky: [ ["Northwest", "Chueh Ming, total loss"], ["Southwest", "Wu Gui, five ghosts"], ["West", "Liu Sha, six killings"], ["Northeast", "Ho Hai, mishaps"] ] },
+  6: { group: "West group",
+    lucky: [ ["Sheng Chi", "West", "success and wealth"], ["Tien Yi", "Northeast", "health"], ["Nien Yen", "Southwest", "love and relationships"], ["Fu Wei", "Northwest", "personal growth and stability"] ],
+    unlucky: [ ["Southeast", "Chueh Ming, total loss"], ["East", "Wu Gui, five ghosts"], ["North", "Liu Sha, six killings"], ["South", "Ho Hai, mishaps"] ] },
+  7: { group: "West group",
+    lucky: [ ["Sheng Chi", "Northwest", "success and wealth"], ["Tien Yi", "Southwest", "health"], ["Nien Yen", "Northeast", "love and relationships"], ["Fu Wei", "West", "personal growth and stability"] ],
+    unlucky: [ ["South", "Chueh Ming, total loss"], ["North", "Wu Gui, five ghosts"], ["East", "Liu Sha, six killings"], ["Southeast", "Ho Hai, mishaps"] ] },
+  8: { group: "West group",
+    lucky: [ ["Sheng Chi", "Southwest", "success and wealth"], ["Tien Yi", "Northwest", "health"], ["Nien Yen", "West", "love and relationships"], ["Fu Wei", "Northeast", "personal growth and stability"] ],
+    unlucky: [ ["North", "Chueh Ming, total loss"], ["South", "Wu Gui, five ghosts"], ["Southeast", "Liu Sha, six killings"], ["East", "Ho Hai, mishaps"] ] },
+  9: { group: "East group",
+    lucky: [ ["Sheng Chi", "East", "success and wealth"], ["Tien Yi", "Southeast", "health"], ["Nien Yen", "North", "love and relationships"], ["Fu Wei", "South", "personal growth and stability"] ],
+    unlucky: [ ["Northeast", "Chueh Ming, total loss"], ["Northwest", "Wu Gui, five ghosts"], ["Southwest", "Liu Sha, six killings"], ["West", "Ho Hai, mishaps"] ] }
+};
+
+function digitSum(n) {
+  var s = 0;
+  while (n > 0) { s += n % 10; n = Math.floor(n / 10); }
+  return s;
+}
+function reduceKeep(n, masters) {
+  while (n > 9 && masters.indexOf(n) === -1) { n = digitSum(n); }
+  return n;
+}
+function buildMonths() {
+  var grid = document.getElementById("months");
+  MONTHS.forEach(function (m) {
+    var card = document.createElement("div");
+    card.className = "tcard";
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", m.month + ", tap to reveal");
+    var inner = document.createElement("div");
+    inner.className = "tinner";
+    var front = document.createElement("div");
+    front.className = "face front";
+    front.innerHTML = "<div class='star'>&#10022;</div><div class='mo'>" + m.month + "</div><div>2027</div><div class='tap'>Tap to reveal your card</div>";
+    var back = document.createElement("div");
+    back.className = "face back";
+    back.innerHTML = "<p class='cardname'>" + m.card + "</p><p class='monthname'>" + m.month + " 2027</p>" +
+      "<p>" + m.message + "</p>" +
+      "<p><span class='label'>Your energy answer:</span> " + m.answer + "</p>" +
+      "<p class='ritual'><span class='label'>Ritual:</span> " + m.ritual + "</p>";
+    inner.appendChild(front);
+    inner.appendChild(back);
+    card.appendChild(inner);
+    function flip() { card.classList.toggle("flipped"); }
+    card.addEventListener("click", flip);
+    card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+    grid.appendChild(card);
+  });
+}
+buildMonths();
+
+document.getElementById("intake").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var err = document.getElementById("err");
+  function fail(msg) { err.textContent = msg; err.style.display = "block"; }
+  err.style.display = "none";
+
+  var name = document.getElementById("fname").value.trim();
+  var dobVal = document.getElementById("dob").value;
+  var houseVal = document.getElementById("house").value;
+  var sexEl = document.querySelector("input[name='sex']:checked");
+  if (!name) { fail("Please add your first name so your reading can greet you properly."); return; }
+  if (!dobVal) { fail("Please add your date of birth."); return; }
+  if (!sexEl) { fail("Please choose female or male so your Kua number can be calculated."); return; }
+  var digits = houseVal.replace(/\D/g, "");
+  if (!digits) { fail("Please add your house number."); return; }
+
+  var parts = dobVal.split("-");
+  var year = parseInt(parts[0], 10), month = parseInt(parts[1], 10), day = parseInt(parts[2], 10);
+  if (!(year > 1900 && year < 2100 && month >= 1 && month <= 12 && day >= 1 && day <= 31)) {
+    fail("That date of birth does not look right. Please check it and try again."); return;
+  }
+
+  // Life Path: sum every digit of the birth date, keep master numbers 11, 22, 33.
+  var lpSum = digitSum(year) + digitSum(month) + digitSum(day);
+  var lifePath = reduceKeep(lpSum, [11, 22, 33]);
+
+  // Personal Year for 2027: birth month + birth day + 2+0+2+7, keep master numbers.
+  var pySum = digitSum(month) + digitSum(day) + 11;
+  var personalYear = reduceKeep(pySum, [11, 22, 33]);
+
+  // Kua (Ming Gua): use the previous birth year when the birthday falls before Feb 4.
+  var kuaYear = year;
+  if (month < 2 || (month === 2 && day < 4)) { kuaYear = year - 1; }
+  var yDigit = reduceKeep(digitSum(kuaYear), []);
+  var kua;
+  if (sexEl.value === "female") {
+    kua = reduceKeep(yDigit + 5, []);
+    if (kua === 5) { kua = 8; }
+  } else {
+    kua = reduceKeep(10 - yDigit, []);
+    if (kua === 5) { kua = 2; }
+  }
+
+  // House number: reduce its digits to one digit, keep 11 and 22.
+  var hSum = 0;
+  for (var i = 0; i < digits.length; i++) { hSum += parseInt(digits.charAt(i), 10); }
+  var houseNum = reduceKeep(hSum, [11, 22]);
+
+  document.getElementById("greeting").textContent = "Welcome, " + name + ". Here is your personal 2027, made from your numbers, your directions, and your home.";
+  document.getElementById("lp-num").textContent = lifePath;
+  document.getElementById("lp-text").textContent = LIFE_PATH[lifePath] || "";
+  document.getElementById("py-num").textContent = personalYear;
+  document.getElementById("py-text").textContent = PERSONAL_YEAR[personalYear] || "";
+  document.getElementById("kua-num").textContent = kua;
+  document.getElementById("kua-group").textContent = KUA[kua].group;
+
+  var lucky = document.getElementById("lucky-list");
+  lucky.innerHTML = "";
+  KUA[kua].lucky.forEach(function (row) {
+    var li = document.createElement("li");
+    li.innerHTML = "<span class='dirname'>" + row[1] + "</span>, your " + row[0] + " direction, for " + row[2] + ".";
+    lucky.appendChild(li);
+  });
+  var unlucky = document.getElementById("unlucky-list");
+  unlucky.innerHTML = "";
+  KUA[kua].unlucky.forEach(function (row) {
+    var li = document.createElement("li");
+    li.innerHTML = "<span class='dirname'>" + row[0] + "</span>, " + row[1] + ".";
+    unlucky.appendChild(li);
+  });
+  document.getElementById("sleep-tip").innerHTML = "<strong>Best for sleep:</strong> point your head toward <strong>" + KUA[kua].lucky[1][1] + "</strong>, your Tien Yi health direction, while you sleep. Your Fu Wei direction, <strong>" + KUA[kua].lucky[3][1] + "</strong>, is a good second choice for calm, steady rest.";
+  document.getElementById("work-tip").innerHTML = "<strong>Best for work:</strong> face <strong>" + KUA[kua].lucky[0][1] + "</strong>, your Sheng Chi success direction, at your desk when you can. Facing your Nien Yen direction, <strong>" + KUA[kua].lucky[2][1] + "</strong>, also supports you while you work with people.";
+
+  document.getElementById("house-num").textContent = houseNum;
+  document.getElementById("house-text").textContent = HOUSE[houseNum] || "";
+  document.getElementById("house-pair").textContent = (houseNum === lifePath)
+    ? "Your house number matches your Life Path number, so this home amplifies the energy you already carry. It will feel deeply like you, in the good ways and in the challenging ones."
+    : "Your house number and your Life Path number are different, so your home brings an energy of its own alongside yours. Where the two differ is often where the house gently teaches you something.";
+
+  var res = document.getElementById("results");
+  res.style.display = "block";
+  res.scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>
