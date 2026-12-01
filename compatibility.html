@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Compatibility, by Brittany Rose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: #fffaf7; color: #4a3040; line-height: 1.55; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 18px 60px; }
+  header { text-align: center; padding: 28px 10px 6px; }
+  h1 { font-family: 'Cormorant Garamond', Georgia, serif; color: #b5527c; font-size: 2.5rem; margin: 0 0 4px; }
+  .sub { color: #8a5a70; font-size: 1.1rem; margin: 2px 0; }
+  .byline { color: #7c3f5c; font-weight: bold; }
+  .gold-rule { width: 120px; height: 3px; background: #c9a227; margin: 16px auto; border-radius: 2px; }
+  h2 { font-family: 'Cormorant Garamond', Georgia, serif; color: #b5527c; font-size: 1.7rem; border-bottom: 1px solid #eec9d8; padding-bottom: 5px; margin-top: 38px; }
+  h3 { color: #7c3f5c; margin: 14px 0 6px; }
+  .panel { background: #ffffff; border: 1px solid #f3d7e2; border-radius: 14px; padding: 20px 22px; box-shadow: 0 2px 10px rgba(181, 82, 124, 0.07); }
+  form.panel { max-width: 560px; margin: 22px auto 0; }
+  label { display: block; font-weight: bold; color: #7c3f5c; margin: 14px 0 5px; }
+  input, select { width: 100%; padding: 11px 12px; border: 1px solid #e3b7c9; border-radius: 9px; font-family: Georgia, serif; font-size: 1rem; background: #fffaf7; color: #4a3040; }
+  input:focus, select:focus { outline: 2px solid #c9a227; outline-offset: 1px; }
+  button.go { display: block; width: 100%; margin-top: 22px; padding: 14px; border: none; border-radius: 10px; background: #b5527c; color: #fff; font-family: Georgia, serif; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+  button.go:hover { background: #9c4370; }
+  .err { color: #a02c4d; background: #fdeef4; border-radius: 8px; padding: 9px 12px; margin-top: 14px; display: none; }
+  .privacy { text-align: center; color: #8a5a70; font-size: 0.92rem; margin-top: 14px; }
+  .crosslinks { text-align: center; color: #8a5a70; font-size: 0.95rem; margin-top: 12px; }
+  .crosslinks a { color: #b5527c; }
+  #results { display: none; }
+  .greeting { text-align: center; font-size: 1.25rem; color: #7c3f5c; margin-top: 30px; }
+  .numgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .numgrid { grid-template-columns: 1fr; } h1 { font-size: 2rem; } }
+  .bignum { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 3rem; color: #b5527c; text-align: center; line-height: 1; margin: 4px 0; }
+  .numtitle { text-align: center; font-weight: bold; color: #7c3f5c; letter-spacing: 0.04em; }
+  .verdict { background: #fdeef4; border-radius: 10px; padding: 14px 18px; margin-top: 16px; }
+  .verdict .vtitle { font-family: 'Cormorant Garamond', Georgia, serif; color: #b5527c; font-size: 1.4rem; margin: 0 0 6px; text-align: center; }
+  .closing { text-align: center; font-size: 1.2rem; color: #7c3f5c; background: #fdf6e0; border: 1px solid #ecd98f; border-radius: 12px; padding: 18px 20px; margin-top: 34px; }
+  .label { font-weight: bold; color: #b5527c; }
+  footer { text-align: center; color: #8a5a70; margin-top: 46px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Partner Compatibility</h1>
+    <p class="sub">Your Names and Your Moons</p>
+    <p class="byline">by Brittany Rose</p>
+    <div class="gold-rule"></div>
+    <p>Welcome, love. Every name carries a vibration, and every Moon sign carries an emotional language. Enter your first name and your partner's, along with both of your Moon signs, and this page will show you how your name numbers fit together and how your Moons comfort, challenge, and complete each other.</p>
+    <p class="crosslinks"><a href="index.html">See your whole 2027 year ahead</a> &nbsp;·&nbsp; <a href="monthly.html">Get your month by month reading</a></p>
+  </header>
+
+  <form class="panel" id="intake" novalidate>
+    <label for="name1">Your first name</label>
+    <input type="text" id="name1" autocomplete="given-name" placeholder="Your first name">
+    <label for="moon1">Your Moon sign</label>
+    <select id="moon1">
+      <option value="">Choose your Moon sign</option>
+      <option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option>
+      <option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option>
+      <option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+    </select>
+    <label for="name2">Your partner's first name</label>
+    <input type="text" id="name2" placeholder="Partner's first name">
+    <label for="moon2">Your partner's Moon sign</label>
+    <select id="moon2">
+      <option value="">Choose their Moon sign</option>
+      <option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option>
+      <option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option>
+      <option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+    </select>
+    <div class="err" id="err"></div>
+    <button type="submit" class="go">See how we fit</button>
+    <p class="privacy">Your details stay on your device. Everything is calculated right here in your browser and nothing is sent anywhere.</p>
+  </form>
+
+  <div id="results">
+    <p class="greeting" id="greeting"></p>
+
+    <h2>Your Name Vibrations</h2>
+    <div class="numgrid">
+      <div class="panel">
+        <p class="numtitle" id="n1-title"></p>
+        <p class="bignum" id="n1-num"></p>
+        <p id="n1-text"></p>
+      </div>
+      <div class="panel">
+        <p class="numtitle" id="n2-title"></p>
+        <p class="bignum" id="n2-num"></p>
+        <p id="n2-text"></p>
+      </div>
+    </div>
+    <div class="verdict">
+      <p class="vtitle" id="name-verdict-title"></p>
+      <p id="name-verdict-text"></p>
+    </div>
+
+    <h2>Your Moon Signs</h2>
+    <div class="panel">
+      <p id="moon1-style"></p>
+      <p id="moon2-style"></p>
+    </div>
+    <div class="verdict">
+      <p class="vtitle" id="moon-verdict-title"></p>
+      <p id="moon-verdict-text"></p>
+    </div>
+
+    <div class="closing" id="closing"></div>
+
+    <footer>
+      <p>Thank you for looking at your love through the numbers and the Moon.</p>
+      <p>With love,<br><strong>Brittany Rose</strong></p>
+      <p class="crosslinks"><a href="index.html">See your whole 2027 year ahead</a> &nbsp;·&nbsp; <a href="monthly.html">Get your month by month reading</a></p>
+      <p class="privacy">Your details stay on your device. Nothing you entered was sent anywhere.</p>
+    </footer>
+  </div>
+</div>
+
+<script>
+var NAME_MEANING = {
+  1: "A 1 name vibrates with independence and drive. Its bearer leads, starts things, and needs room to be fully themselves.",
+  2: "A 2 name vibrates with gentleness and devotion. Its bearer feels deeply, bonds for keeps, and loves with their whole heart.",
+  3: "A 3 name vibrates with joy and expression. Its bearer talks, laughs, creates, and lights up every room they enter.",
+  4: "A 4 name vibrates with steadiness and loyalty. Its bearer builds slowly, keeps their word, and stays.",
+  5: "A 5 name vibrates with freedom and curiosity. Its bearer craves movement, change, and fresh air, and wilts without them.",
+  6: "A 6 name vibrates with warmth and care. Its bearer nests, feeds, protects their people, and makes a house a home.",
+  7: "A 7 name vibrates with depth and mystery. Its bearer thinks long, feels quietly, and needs solitude the way others need company.",
+  8: "A 8 name vibrates with ambition and strength. Its bearer aims high, provides well, and carries more than they show.",
+  9: "A 9 name vibrates with compassion and wisdom. Its bearer loves widely, forgives deeply, and understands people quickly.",
+  11: "An 11 name is a master vibration of intuition and inspiration. Its bearer senses what goes unsaid and inspires others without even trying.",
+  22: "A 22 name is a master vibration of vision made real. Its bearer dreams big and has the stamina to build things that last."
+};
+
+var BRINGS = {
+  1: "drive, courage, and forward motion",
+  2: "patience, tenderness, and devotion",
+  3: "laughter, words, and lightness",
+  4: "steadiness, honesty, and follow through",
+  5: "adventure, honesty, and fresh air",
+  6: "warmth, care, and a true sense of home",
+  7: "depth, calm, and quiet wisdom",
+  8: "ambition, protection, and provision",
+  9: "compassion, perspective, and grace",
+  11: "intuition, inspiration, and electric honesty",
+  22: "vision, stamina, and the power to build a shared dream"
+};
+
+var SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+
+var ELEMENT = {
+  Aries: "fire", Leo: "fire", Sagittarius: "fire",
+  Taurus: "earth", Virgo: "earth", Capricorn: "earth",
+  Gemini: "air", Libra: "air", Aquarius: "air",
+  Cancer: "water", Scorpio: "water", Pisces: "water"
+};
+
+var MOON_STYLE = {
+  Aries: "feels fast and out loud, and needs honesty, quick comfort, and room to cool down on their own",
+  Taurus: "feels slowly and deeply, and needs steadiness, touch, good food, and unhurried comfort",
+  Gemini: "feels through talking, and needs conversation, lightness, and a mind that keeps up with theirs",
+  Cancer: "feels everything at the deepest level, and needs closeness, shared memories, and a safe place to land",
+  Leo: "feels big and warm, and needs appreciation, play, and to be chosen out loud",
+  Virgo: "feels through usefulness, and needs order, small kindnesses, and proof of love in the details",
+  Libra: "feels in harmony or not at all, and needs beauty, fairness, and a true partner in every sense",
+  Scorpio: "feels to the very bottom, and needs loyalty, privacy, and the whole truth, always",
+  Sagittarius: "feels toward the horizon, and needs freedom, laughter, and a shared adventure to look forward to",
+  Capricorn: "feels quietly and seriously, and needs respect, reliability, and love that shows up on time",
+  Aquarius: "feels in ideas first, and needs friendship, space, and to be understood rather than fixed",
+  Pisces: "feels like water, taking on every mood in the room, and needs gentleness, dreams, and room to drift"
+};
+
+function digitSum(n) {
+  var s = 0;
+  while (n > 0) { s += n % 10; n = Math.floor(n / 10); }
+  return s;
+}
+function reduceKeep(n, masters) {
+  while (n > 9 && masters.indexOf(n) === -1) { n = digitSum(n); }
+  return n;
+}
+function nameNumber(rawName) {
+  var letters = rawName.toUpperCase().replace(/[^A-Z]/g, "");
+  var sum = 0;
+  for (var i = 0; i < letters.length; i++) {
+    sum += ((letters.charCodeAt(i) - 65) % 9) + 1;
+  }
+  return reduceKeep(sum, [11, 22]);
+}
+function rootOf(n) {
+  if (n === 11) { return 2; }
+  if (n === 22) { return 4; }
+  return n;
+}
+function familyOf(n) {
+  var r = rootOf(n);
+  if (r === 1 || r === 5 || r === 7) { return "mental and freedom"; }
+  if (r === 2 || r === 4 || r === 8) { return "steady and building"; }
+  return "heart and expression";
+}
+
+document.getElementById("intake").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var err = document.getElementById("err");
+  function fail(msg) { err.textContent = msg; err.style.display = "block"; }
+  err.style.display = "none";
+
+  var name1 = document.getElementById("name1").value.trim();
+  var name2 = document.getElementById("name2").value.trim();
+  var moon1 = document.getElementById("moon1").value;
+  var moon2 = document.getElementById("moon2").value;
+  if (!name1 || !/[A-Za-z]/.test(name1)) { fail("Please add your first name, with letters, so its vibration can be read."); return; }
+  if (!name2 || !/[A-Za-z]/.test(name2)) { fail("Please add your partner's first name, with letters, so its vibration can be read."); return; }
+  if (!moon1) { fail("Please choose your Moon sign."); return; }
+  if (!moon2) { fail("Please choose your partner's Moon sign."); return; }
+
+  var n1 = nameNumber(name1);
+  var n2 = nameNumber(name2);
+
+  document.getElementById("greeting").textContent = name1 + " and " + name2 + ", here is what your names and your Moons say about the two of you.";
+  document.getElementById("n1-title").textContent = name1.toUpperCase() + "'S NAME NUMBER";
+  document.getElementById("n1-num").textContent = n1;
+  document.getElementById("n1-text").textContent = NAME_MEANING[n1] || "";
+  document.getElementById("n2-title").textContent = name2.toUpperCase() + "'S NAME NUMBER";
+  document.getElementById("n2-num").textContent = n2;
+  document.getElementById("n2-text").textContent = NAME_MEANING[n2] || "";
+
+  // Name pairing verdict.
+  var nameTitle, nameText, namePhrase;
+  if (n1 === n2) {
+    nameTitle = "A Deep Mirror Bond";
+    nameText = name1 + " and " + name2 + ", your names carry the exact same number, " + n1 + ", and that is a deep mirror bond. You recognize yourselves in each other quickly, sometimes almost uncomfortably fast, and the comfort here is being truly understood without having to explain yourself. The work in this pairing is remembering you are two people, not one: when you share a strength it doubles, and when you share a blind spot, nobody in the room can see it. Name your shared weak spot out loud, and take turns holding the mirror gently.";
+    namePhrase = "your names hum at the exact same frequency";
+  } else if (familyOf(n1) === familyOf(n2)) {
+    nameTitle = "Natural Harmony";
+    nameText = "Your name numbers, " + n1 + " and " + n2 + ", live in the same family, the " + familyOf(n1) + " family, and that gives the two of you natural harmony. You tend to want the same things from love and to speak a similar language about what matters, so comfort comes easily and your instincts about home, time, and effort usually point the same way. Your watch out is assuming your partner agrees just because they usually do. Keep asking, even when the answer feels obvious.";
+    namePhrase = "your names move in natural harmony";
+  } else {
+    nameTitle = "A Growth Pairing";
+    nameText = "Your name numbers, " + n1 + " and " + n2 + ", come from different families, and that makes this a growth pairing. " + name1 + ", your " + n1 + " brings " + BRINGS[n1] + ". " + name2 + ", your " + n2 + " brings " + BRINGS[n2] + ". Put together, you cover ground neither of you covers alone, and each of you will be stretched by the other's way of loving. The watch out is judging the difference instead of using it. What feels like opposition at first is usually the exact medicine the other person needed.";
+    namePhrase = "your names stretch and strengthen each other";
+  }
+  document.getElementById("name-verdict-title").textContent = nameTitle;
+  document.getElementById("name-verdict-text").textContent = nameText;
+
+  // Moon sign pairing.
+  document.getElementById("moon1-style").innerHTML = "<span class='label'>" + name1 + ", your " + moon1 + " Moon</span> " + MOON_STYLE[moon1] + ".";
+  document.getElementById("moon2-style").innerHTML = "<span class='label'>" + name2 + ", your " + moon2 + " Moon</span> " + MOON_STYLE[moon2] + ".";
+
+  var e1 = ELEMENT[moon1], e2 = ELEMENT[moon2];
+  var diff = Math.abs(SIGNS.indexOf(moon1) - SIGNS.indexOf(moon2));
+  var moonTitle, moonText, moonPhrase;
+  if (moon1 === moon2) {
+    moonTitle = "An Intense Mirror Bond";
+    moonText = "Sharing the " + moon1 + " Moon is an intense mirror bond. Your emotional needs are nearly identical, so you comfort each other almost by instinct: what soothes one of you soothes the other, and you can finish each other's feelings before the words even arrive. The watch out is amplification. When one of you spirals, the other is pulled into the same weather, and nobody is left standing on dry ground. Agree during calm times how you will take turns being the steady one.";
+    moonPhrase = "your Moons mirror each other heart for heart";
+  } else if (e1 === e2) {
+    moonTitle = "Natural Emotional Flow";
+    moonText = "Your Moons share the " + e1 + " element, and that gives you natural emotional flow. You process feelings in the same rhythm, so comfort rarely gets lost in translation, and what one of you needs at the end of a hard day is usually what the other one naturally offers. The watch out is a shared blind spot: every element has one, and yours will match. An outside voice, a trusted friend, a good book, a wise counselor, helps you see what neither of you can.";
+    moonPhrase = "your Moons flow together in the same element";
+  } else if (diff === 6) {
+    moonTitle = "A Magnetic Pull, With Friction";
+    moonText = "Your Moons sit opposite each other, " + moon1 + " and " + moon2 + ", and opposites pull like magnets. What one of you needs most is often exactly what the other finds hardest to give, which creates both the spark and the friction in this bond. At your best, you balance each other completely, each of you supplying the missing half of the emotional picture. The watch out is turning every difference into a tug of war. Treat the pull as information rather than opposition, and this bond grows stronger every year.";
+    moonPhrase = "your Moons pull toward each other like magnets";
+  } else if ((e1 === "fire" && e2 === "air") || (e1 === "air" && e2 === "fire") || (e1 === "earth" && e2 === "water") || (e1 === "water" && e2 === "earth")) {
+    moonTitle = "A Supportive Pairing";
+    moonText = "Your Moons sit in elements that feed each other, " + e1 + " and " + e2 + ", and that makes this a supportive pairing. One of you brings what the other's emotional style runs on, so encouragement and comfort pass back and forth without much friction, and you are genuinely good at cheering each other back to life. The watch out is pace: your rhythms differ just enough that one of you can feel rushed while the other feels slowed down. Name your pace out loud instead of guessing at it.";
+    moonPhrase = "your Moons feed each other's light";
+  } else {
+    moonTitle = "A Growth Pairing";
+    moonText = "Your Moons speak different emotional languages, " + e1 + " and " + e2 + ", and that makes this a growth pairing. Both of your needs are real, but they do not sound alike, so comfort can miss its target even when love is fully present. The gift here is range: together, the two of you feel life in more colors than either of you would alone. The watch out is taking a missed comfort personally. Translate for each other, plainly and kindly, and the difference becomes the strength of the bond.";
+    moonPhrase = "your Moons teach each other new emotional languages";
+  }
+  document.getElementById("moon-verdict-title").textContent = moonTitle;
+  document.getElementById("moon-verdict-text").textContent = moonText;
+
+  document.getElementById("closing").textContent = "Put it all together, " + name1 + " and " + name2 + ": " + namePhrase + ", " + moonPhrase + ", and this is a bond worth tending on purpose, with open eyes and soft hearts.";
+
+  var res = document.getElementById("results");
+  res.style.display = "block";
+  res.scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>
